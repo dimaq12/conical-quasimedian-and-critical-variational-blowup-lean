@@ -1,0 +1,441 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The second moment of the supremum for a stochastic Allen-Cahn equation with critical quadratic noise, and quasi-medians with three cones},
+  pdfauthor={Dmitry Serikov}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\leannote}[1]{\par\smallskip\noindent{\footnotesize\raggedright Lean: #1.\par}\smallskip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[1]{\langle#1\rangle}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\re}{Re}
+
+\title[Second moments of the supremum for a critical equation, and quasi-medians]{The second moment of the supremum for a stochastic Allen--Cahn equation with critical quadratic noise, and quasi-medians with three cones}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 60H15; Secondary 60G44, 60J65, 52A37, 28A75, 68V20}
+\keywords{stochastic evolution equations, variational setting, Allen--Cahn equation, maximal estimates, strict local martingales, mass partitions, Knaster--Kuratowski--Mazurkiewicz theorem}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+In their survey on nonlinear SPDEs, Agresti and Veraar ask whether the solutions of coercive equations in the critical variational setting satisfy $\E\sup_{t\le T}\norm{u(t)}_H^2\le C_T(1+\E\norm{u_0}_H^2)$, and whether they depend continuously on the initial value in $L^2(\Omega;L^2(0,T;V)\cap C([0,T];H))$. As a model example for which the first question is open they name $\mathrm du=(\Delta u+u-u^3)\,\mathrm dt+\gamma u^2\,\mathrm dW$ on the one-dimensional torus with $\gamma^2=2$. Shmalo proved in October 2026 that both answers are negative for this equation: if $u_0$ is a positive constant, then $\E\sup_{t\le T}\norm{u(t)}_{L^2}^2=\infty$ for every $T>0$. We give a different proof of this theorem and formalise its main step. The underlying reason is that $e^{-2t}u(t)^2$ is a local martingale but not a martingale. The proof consists of two steps. The first step, the reduction by the uniqueness theorem of Agresti and Veraar and It\^o's formula for $1/u$ to the equation $\mathrm dx=(3/x-x)\,\mathrm dt-\sqrt2\,\mathrm dW$, is as in Shmalo's paper and is recalled on paper. The second is the statement that $\E\sup_{t\le T}x_t^{-2}=\infty$ for every positive solution of this equation; its proof works along a finite grid and passes to the limit, without stochastic integrals, and it is verified in Lean~4 for an arbitrary Brownian motion. In a second, independent part we consider a remark of Hyt\"onen and Wu on quasi-medians in the plane. That three cones of angle $2\pi/3$ with prescribed directions can be translated so that each carries at least one third of a given probability measure follows from classical theorems of Levi and of Kuratowski and Steinhaus; we give a short proof for all Borel measures and a formalisation, including Sperner's lemma and the Knaster--Kuratowski--Mazurkiewicz theorem for a triangle.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection*{Second moments in the variational setting}
+Let $(V,H,V^*)$ be a Gelfand triple of real Hilbert spaces and consider
+\begin{equation}\label{eq:SEE}
+\dd u+Au\dd t=F(u)\dd t+(Bu+G(u))\dd W ,\qquad u(0)=u_0 .
+\end{equation}
+Agresti and Veraar~\cite{AV24,AV25} proved global well-posedness (\cite[Theorem~6.4]{AV25}, under \cite[Assumption~6.1]{AV25}) if the nonlinearities satisfy a local Lipschitz condition with (sub)critical growth and if, for some $\theta'>0$ and $M'\ge0$,
+\begin{equation}\label{eq:coercive}
+\ip{v,Av-F(v)}-\tfrac12\norm{Bv+G(v)}^2\ge\theta'\norm v_V^2-M'\norm v_H^2-M'\qquad(v\in V).
+\end{equation}
+Their theorem gives $\sup_{t\le T}\E\norm{u(t)}_H^2\le C_T(1+\E\norm{u_0}_H^2)$ and, for $p<2$, the maximal estimate $\E\sup_{t\le T}\norm{u(t)}^p_H\le C_{p,T}(1+\E\norm{u_0}^p_H)$. The case $p=2$ of the latter is known if $\frac12$ in \eqref{eq:coercive} can be replaced by $\frac12+\eta$ with some $\eta>0$. In the list of open problems of \cite{AV25} (subsection ``$L^2$-moments in the variational setting'', Problems~4 and~5) two questions are asked:
+\begin{enumerate}[label=(Q\arabic*)]
+\item\label{Q1} In the setting of the global well-posedness theorem, is there a constant $C_T$ such that $\E\sup_{t\le T}\norm{u(t)}_H^2\le C_T(1+\E\norm{u_0}_H^2)$ for all $u_0\in L^2(\Omega;H)$?
+\item\label{Q2} If $u_0^n\to u_0$ in $L^2(\Omega;H)$, does one have $u^n\to u$ in $L^2(\Omega;L^2(0,T;V)\cap C([0,T];H))$?
+\end{enumerate}
+As a model example they name
+\begin{equation}\label{eq:AC}
+\dd u=(\Delta u+u-u^3)\dd t+\gamma u^2\dd W\qquad\text{on }\T ,
+\end{equation}
+on the one-dimensional torus $\T$, driven by a real Brownian motion $W$. For $\gamma^2<2$ the bound in \ref{Q1} holds, and for $\gamma^2=2$ they do not know whether it holds. We normalise $\T=\R/\mathbb Z$.
+
+\begin{theorem}[Shmalo~\cite{Shm26}]\label{thm:main}
+Let $\gamma^2=2$, let $c>0$ be a constant and let $u$ be the solution of \eqref{eq:AC} with $u_0\equiv c$. Then
+\[
+\E\sup_{t\le T}\norm{u(t)}_{L^2(\T)}^2=\infty\qquad\text{for every }T>0 .
+\]
+The equation satisfies all hypotheses of \cite[Theorem~6.4]{AV25} (namely \cite[Assumption~6.1]{AV25}). Hence the answers to \ref{Q1} and \ref{Q2} are negative in general.
+\end{theorem}
+
+For \ref{Q2} take $u_0^n\equiv1/n$, which tends to $u_0=0$: the solution for $u_0$ is $u=0$, and $\E\norm{u^n-u}^2_{C([0,T];L^2)}=\infty$ for all $n$. The theorem of \cite{AV25} still gives $u^n\to0$ in probability, and for $p<2$ one has convergence in $L^p(\Omega)$ by a result quoted there from \cite{AV24}.
+
+\subsection*{Earlier proofs}
+Theorem~\ref{thm:main} and its consequences for \ref{Q1} and \ref{Q2}, with the same sequence $u_0^n\equiv1/n$, are due to Shmalo~\cite{Shm26} (preprint, October 2026). The proof there represents the solution by a Bessel process of dimension four and gives more: two-sided bounds of order $1/y$ for the tail of the supremum of $\norm{u(t)}_{L^2}^2$, and the exact ranges of finite moments. According to its Section~6, the accompanying Lean file covers nine auxiliary steps and not the Brownian motion, the Bessel process or the main theorem. The present paper claims no priority over \cite{Shm26}. Its contribution to this question is a proof which avoids the Bessel process and stochastic integrals in the main step, and a complete formalisation of that step.
+
+Several auxiliary statements below are also contained in \cite{Shm26}: the verification of the hypotheses and the reduction to a scalar equation (Section~\ref{sec:reduction}; \cite[Sections~3 and~4]{Shm26}, including the scalar realisation of Remark~\ref{rem:scalar} and the failure of the strengthened coercivity condition), the Gaussian identity of Lemma~\ref{lem:gauss} (\cite[Lemma~2.2]{Shm26}, with the same proof), the formula for $\E\eta_t^2$ in Corollary~\ref{cor:radial} (\cite[(8)]{Shm26}) and the lower bound for the tail in Remark~\ref{rem:tail} (\cite[Theorem~1.1 and Proposition~2.3]{Shm26}, with the same constant). They are repeated to keep the paper self-contained and because Lemma~\ref{lem:gauss} and Corollary~\ref{cor:radial} are formalised here.
+
+\subsection*{Structure of the proof}
+The solution is constant in space, $u(t)\equiv y_t$ with
+\begin{equation}\label{eq:y}
+\dd y=(y-y^3)\dd t+\sqrt2\,y^2\dd W ,\qquad y_0=c ,
+\end{equation}
+and $y>0$. By It\^o's formula, $x=1/y$ satisfies
+\begin{equation}\label{eq:x}
+\dd x=\Bigl(\frac3x-x\Bigr)\dd t-\sqrt2\dd W ,\qquad x_0=\frac1c .
+\end{equation}
+These facts are proved in Section~\ref{sec:reduction}; this part is not formalised, since it uses the theory of stochastic integration and the well-posedness theorem. The noise in \eqref{eq:x} is additive. Therefore \eqref{eq:x} is an integral equation for the individual paths and has a meaning without any stochastic integral. The remaining step is Theorem~\ref{thm:x} below, which is formalised as stated.
+
+\begin{definition}\label{def:solution}
+Let $W$ be a Brownian motion with respect to a filtration $(\cF_t)_{t\ge0}$, that is, $W$ is a standard real Brownian motion (a process whose finite-dimensional laws are centred Gaussian with covariance $\min(s,t)$ and whose paths are almost surely continuous), $W$ is adapted, and $W_t-W_s$ is independent of $\cF_s$ for $s\le t$. A \emph{positive solution} of \eqref{eq:x} with $x_0=a$ is an adapted process $x$ such that almost surely $t\mapsto x_t$ is continuous and positive on $[0,\infty)$ and
+\[
+x_t=a+\int_0^t\Bigl(\frac3{x_u}-x_u\Bigr)\dd u-\sqrt2\,W_t\qquad\text{for all }t\ge0 .
+\]
+\end{definition}
+\leannote{\lean{IsFilteredBrownian}, \lean{IsPositiveSolution}}
+
+\begin{theorem}\label{thm:x}
+Let $x$ be a positive solution of \eqref{eq:x}. Then $\E\sup_{t\le T}x_t^{-2}=\infty$ for every $T>0$.
+\end{theorem}
+\leannote{\lean{lintegral_iSup_inv_sq}, \lean{lintegral_iSup_sq_reciprocal}}
+
+\begin{corollary}\label{cor:x}
+Let $y^n>0$ be processes such that $1/y^n$ is a positive solution of \eqref{eq:x} with initial value $n+1$, $n\ge0$. Then $y^n_0=1/(n+1)\to0$, but $\E\sup_{t\le T}\abs{y^n_t}^2=\infty$ for all $n$ and all $T>0$.
+\end{corollary}
+\leannote{\lean{no_continuity_at_zero}}
+
+\subsection*{Relation to known facts}
+The process $x^2$ satisfies $\dd(x^2)=(8-2x^2)\dd t-2\sqrt2\,x\dd W$; it is a Cox--Ingersoll--Ross process, and $y^2$ is its reciprocal, which is known in mathematical finance as the $3/2$ process. In law, $x_t=e^{-t}\abs{b+\beta_{e^{2t}-1}}$ with a four-dimensional Brownian motion $\beta$ and $\abs b=1/c$, so that $e^{-2t}y_t^2$ is a time change of the reciprocal square $\abs{b+\beta_s}^{-2}$. The latter is a classical example of a local martingale which is not a martingale; strict local martingales connected with radial Ornstein--Uhlenbeck processes are the subject of the paper~\cite{ELY99} of Elworthy, Li and Yor, and an early paper on supermartingales outside the class~$D$ is~\cite{JH63}. A nonnegative local martingale with $\E\sup_{t\le T}M_t<\infty$ is a martingale, so with this knowledge Theorem~\ref{thm:x} takes one line. This is essentially the argument of \cite[Section~5]{Shm26}. The proof given here is different from the one just indicated: it uses neither stochastic integrals, nor the change of time, nor stopping times in continuous time, and is written so that it can be checked formally. The representation by $\beta$ is treated in Section~\ref{sec:four}.
+
+\subsection*{What remains open}
+In the discussion of \ref{Q2} (\cite[Problem~5]{AV25}) the authors point out a special case: $B=0$, $G\colon V\to\mathcal L_2(\mathcal U,H)$ and $\ip{v,F(v)}\lesssim1+\norm v_H^2$. As noted in \cite{Shm26}, equation \eqref{eq:AC} satisfies these three conditions as written; the authors of \cite{AV25} remark that solutions in that special case have second moments for $u_0\in L^2(\Omega;H)$ by reference to the condition with $\eta>0$ (\cite[Section~6.3.1]{AV25}), which follows from the coercivity condition if $G$ has linear growth, $\norm{G(v)}\le C(1+\norm v_V)$. Equation \eqref{eq:AC} does not satisfy this growth condition, since $\norm{v^2}_{L^2}$ is quadratic, and the example says nothing about \ref{Q2} for $G$ of linear growth or, more generally, under the condition with $\eta>0$.
+
+\subsection*{Quasi-medians}
+For $u\in\C$ with $\abs u=1$ let $\Gamma(u,\theta)=\{z\in\C:\re(\bar uz)\ge\cos(\theta/2)\abs z\}$ be the closed cone with direction $u$ and angle $\theta$. Hyt\"onen and Wu~\cite[Section~6]{HW25} show that for every Borel probability measure $\nu$ on $\C$ there are a point $m$ and three closed cones $\Gamma_j$ of angle $2\pi/3$, covering $\C$, with $\nu(m+\Gamma_j)\ge\frac14$; in the remark after the proposition they observe that the directions can be prescribed, and write that they do not know whether $\frac14$ can be replaced by $\frac13$, adding that this makes no difference to their applications to commutators.
+
+The answer is affirmative, and for absolutely continuous measures it is classical: Levi~\cite{Lev30} proved in 1930 that convex cones with disjoint interiors which cover the space can be translated so that they divide a measure into equal parts, and Kuratowski and Steinhaus~\cite{KS53} obtained arbitrary prescribed proportions. Both theorems are quoted here from the survey of Rold\'an-Pensado and Sober\'on~\cite{RS22}, where the first theorem is stated for $d+1$ cones in $\R^d$ and the second for the cones over the facets of a simplex; see also Vre\'cica and \v Zivaljevi\'c~\cite{VZ01}. The same equipartition result was also proved independently by Borsuk in 1953 (see \cite{RS22}, which also discusses discrete versions). The case of an arbitrary Borel measure follows by approximation, or directly, as in the following theorem, whose proof with the Knaster--Kuratowski--Mazurkiewicz theorem is short. We claim no novelty for it.
+
+\begin{theorem}\label{thm:cones}
+Let $\nu$ be a Borel probability measure on $\C$, let $\alpha\in\R$ and $u_j=e^{i(\alpha+2\pi j/3)}$, $j=0,1,2$, and let $c_0,c_1,c_2>0$ with $c_0+c_1+c_2=1$. There is $m\in\C$ such that
+\[
+\nu\bigl(m+\Gamma(u_j,\tfrac{2\pi}3)\bigr)\ge c_j\qquad(j=0,1,2).
+\]
+In particular, all three measures are at least $\frac13$ for a suitable $m$. If $\nu$ is absolutely continuous, then $m$ can be chosen with equality in all three inequalities, and for every $m\in\C$ one of the three cones satisfies $\nu(m+\Gamma(u_j,\frac{2\pi}3))\le\frac13$.
+\end{theorem}
+\leannote{\lean{conical_proportions}, \lean{conical_quasimedian_one_third}, \lean{conical_proportions_eq}, \lean{one_third_optimal}}
+
+The last assertion shows that $\frac13$ is optimal. It needs a hypothesis which excludes mass on the common boundaries: for the Dirac measure at $m$ all three measures are $1$. Three closed cones of angle $2\pi/3$ which cover $\C$ are always of the form in the theorem, because their angles add up to $2\pi$; hence the constant in the proposition of \cite{HW25} cannot exceed $\frac13$ with freely chosen directions either.
+
+\subsection*{Formalisation}
+The formalisation uses Lean~4 (version 4.36.0) and Mathlib. All theorems, propositions, lemmas and corollaries of Sections~\ref{sec:estimate}--\ref{sec:cones} are formalised, as well as Theorem~\ref{thm:x}, Corollary~\ref{cor:x} and Theorem~\ref{thm:cones}. Theorem~\ref{thm:main}, the results of Section~\ref{sec:reduction} and the remarks are proved on paper only. In particular, no formal statement in this development mentions a stochastic partial differential equation or a stochastic integral, and the existence of positive solutions of \eqref{eq:x} is not formalised either; it is needed only to know that Theorem~\ref{thm:x} is not empty, and is part of Proposition~\ref{prop:reduction}. Likewise, the existence of a Brownian motion is not proved in the formalisation.
+
+The notion of a standard real Brownian motion in Definition~\ref{def:solution} is taken from Mathlib (\texttt{IsBrownianReal}). Some of the auxiliary facts have been formalised before. The public library TauCeti (\url{https://github.com/TauCetiProject/TauCeti}, revision \texttt{1bdd5e16ef6a}) contains Sperner's lemma in every dimension, the theorem of Knaster, Kuratowski and Mazurkiewicz for finitely many closed sets in a normed space, deduced there from Schauder's fixed point theorem, the ham sandwich theorem, Wiener measure, and It\^o's formula for functions of a Brownian motion; it also contains Brownian motion with respect to a filtration (\texttt{IsFilteredPreBrownianReal}) and the criterion that a dominated local martingale is a martingale (\texttt{martingale\_\allowbreak of\_\allowbreak locally\_\allowbreak martingale\_\allowbreak of\_\allowbreak dominated}). The existence of Brownian motion was also formalised by Degenne, Ledvinka, Marion and Pfaffelhuber (arXiv:2511.20118). The statements of Section~\ref{sec:cones} on triangles are therefore special cases of known formal theorems; we include them, with an independent elementary proof, in order to depend on Mathlib only. We found there neither the statement on three cones nor the estimates of Sections~\ref{sec:estimate} and~\ref{sec:four}.
+
+\section{Reduction to the equation for \texorpdfstring{$x$}{x}}\label{sec:reduction}
+
+The content of this section is in \cite[Sections~3 and~4]{Shm26}; we include it here, with slightly different exponents in Proposition~\ref{prop:hypotheses}, to keep the paper self-contained. Let $V=H^1(\T)$, $H=L^2(\T)$, $V^*=H^{-1}(\T)$, $\mathcal U=\R$, $\norm v_V^2=\norm{v'}_{L^2}^2+\norm v_{L^2}^2$, and
+\[
+\ip{v,Au}=(v',u')_{L^2},\qquad B=0,\qquad F(u)=u-u^3,\qquad G(u)=\sqrt2\,u^2 .
+\]
+
+\begin{proposition}\label{prop:hypotheses}
+The hypotheses of \cite[Theorem~6.4]{AV25} (\cite[Assumption~6.1]{AV25}) are satisfied.
+\end{proposition}
+\begin{proof}
+\emph{Linear part.} $\ip{u,Au}=\norm u_V^2-\norm u_H^2$, which is the first hypothesis with $\theta=M=1$.
+
+\emph{Local Lipschitz condition.} It is required that on bounded sets of $H$
+\[
+\norm{F(u)-F(v)}_{V^*}+\norm{G(u)-G(v)}_H\le L_n\sum_j(1+\norm u^{\rho_j}_{\beta_j,1}+\norm v_{\beta_j,1}^{\rho_j})\norm{u-v}_{\beta_j,1}
+\]
+with $\beta_j\in(\frac12,1)$, $\rho_j\ge0$ and $(2\beta_j-1)(\rho_j+1)\le1$, where $\norm\cdot_{\beta,1}$ is the norm of $(V^*,V)_{\beta,1}$, which embeds into $[V^*,V]_\beta=H^{2\beta-1}(\T)$; we write $\norm\cdot_\beta$ for the norm of $[V^*,V]_\beta$ (controlled by $\norm\cdot_{\beta,1}$). For $G$ we use $H^{1/4}(\T)\hookrightarrow L^4(\T)$:
+\[
+\norm{u^2-v^2}_{L^2}\le(\norm u_{L^4}+\norm v_{L^4})\norm{u-v}_{L^4}\lesssim(\norm u_\beta+\norm v_\beta)\norm{u-v}_\beta,\qquad \beta=\tfrac58,
+\]
+and $\rho=1$ gives $(2\beta-1)(\rho+1)=\frac12$. For $F$ we use $L^1(\T)\hookrightarrow H^{-1}(\T)$ and $H^{1/6}(\T)\hookrightarrow L^3(\T)$:
+\[
+\norm{u^3-v^3}_{V^*}\lesssim(\norm u_{L^3}^2+\norm v_{L^3}^2)\norm{u-v}_{L^3}\lesssim(\norm u_\beta^2+\norm v_\beta^2)\norm{u-v}_\beta,\qquad\beta=\tfrac7{12},
+\]
+and $\rho=2$ gives $(2\beta-1)(\rho+1)=\frac12$. The linear term of $F$ is bounded in $H$ and hence admits any $\beta$ with $\rho=0$. Thus the setting is even subcritical.
+
+\emph{Coercivity.} Since $\frac12\norm{G(v)}_H^2=\int v^4$,
+\[
+\ip{v,Av-F(v)}-\tfrac12\norm{G(v)}_H^2=\norm{v'}_{L^2}^2-\norm v_{L^2}^2+\int v^4-\int v^4=\norm v_V^2-2\norm v_H^2 ,
+\]
+which is \eqref{eq:coercive} with $\theta'=1$ and $M'=2$.
+\end{proof}
+
+The strengthened condition with $\frac12+\eta$ fails (\cite[Remark~4.1]{Shm26}): for constant $v$ the left-hand side becomes $-(v^2+2\eta v^4)$. The same computations hold on a torus of any length.
+
+\begin{proposition}\label{prop:reduction}
+Let $c>0$ and let $u$ be the global solution of \eqref{eq:AC} with $\gamma=\sqrt2$ and $u_0\equiv c$. Almost surely, $u(t)$ is for all $t\ge0$ a positive constant $y_t$, and $x=1/y$ is a positive solution of \eqref{eq:x} with $x_0=1/c$ in the sense of Definition~\ref{def:solution}.
+\end{proposition}
+\begin{proof}
+The coefficients of the scalar equation \eqref{eq:y} are smooth, and with $f(y)=y-y^3$, $g(y)=\sqrt2\,y^2$ one has $2yf(y)+g(y)^2=2y^2$. By the elementary theory of stochastic differential equations \eqref{eq:y} has a unique continuous adapted solution, and it does not explode, since $\E y^2_{t\wedge\tau_N}\le c^2e^{2t}$ for the exit times $\tau_N$ from $(-N,N)$. The function which is equal to $y_t$ on $\T$ for each $t$ has paths in $C([0,\infty);H)\cap L^2_{\mathrm{loc}}([0,\infty);V)$, is progressively measurable, and satisfies \eqref{eq:AC} in integrated form, since $\Delta$ annihilates constants. By the uniqueness in the well-posedness theorem it is $u$.
+
+The solution $y$ is positive: put $\sigma_t=\sqrt2\,y_t$ and $\kappa_t=1-y_t^2$. These are continuous adapted processes and $\dd y=y(\kappa\dd t+\sigma\dd W)$, so that
+\[
+y_t=c\,\exp\Bigl(\int_0^t\sigma\dd W+\int_0^t(\kappa-\tfrac12\sigma^2)\dd s\Bigr)>0 .
+\]
+Therefore It\^o's formula may be applied to $1/y$ on $(0,\infty)$:
+\[
+\dd\Bigl(\frac1y\Bigr)=-\frac1{y^2}\bigl((y-y^3)\dd t+\sqrt2\,y^2\dd W\bigr)+\frac1{y^3}\,2y^4\dd t=\Bigl(-\frac1y+3y\Bigr)\dd t-\sqrt2\dd W ,
+\]
+which is \eqref{eq:x} for $x=1/y$. Both sides are continuous in $t$, so the integrated equation holds almost surely for all $t$ simultaneously.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For the solution of Proposition~\ref{prop:reduction} we have $\norm{u(t)}_{L^2(\T)}^2=x_t^{-2}$, and $\E\sup_{t\le T}x_t^{-2}=\infty$ by Theorem~\ref{thm:x}. If $\gamma=-\sqrt2$, replace $W$ by $-W$. The hypotheses are verified in Proposition~\ref{prop:hypotheses}. For \ref{Q1} it suffices that $u_0\equiv c$ is a deterministic element of $H$; for \ref{Q2} see the discussion after the theorem, together with the fact that the norm of $L^2(0,T;V)\cap C([0,T];H)$ dominates that of $C([0,T];H)$.
+\end{proof}
+
+\begin{remark}\label{rem:scalar}
+As observed in \cite[Section~4.1]{Shm26}, the phenomenon is present already for the scalar equation \eqref{eq:y}, which is itself an equation of the form \eqref{eq:SEE} with $V=H=V^*=\R$: the coefficients are Lipschitz on bounded sets, and the left-hand side of \eqref{eq:coercive} is $-v^2=v^2-2v^2$. It has nothing to do with regularity in space or with equality in the condition $(2\beta-1)(\rho+1)\le1$, but only with the borderline case of the coercivity condition.
+\end{remark}
+
+\section{The estimate along a grid}\label{sec:estimate}
+
+\subsection*{The test function}
+For $\mu\ge0$ let $U(x)=x^{-2}e^{-\mu x}$ on $(0,\infty)$. Then $0<U(x)\le x^{-2}$.
+
+\begin{lemma}\label{lem:generator}
+$U''+\frac3xU'=\mu^2U+\frac\mu{x^3}e^{-\mu x}\ge\mu^2U$ on $(0,\infty)$.
+\end{lemma}
+\leannote{\lean{U}, \lean{U1}, \lean{U2}, \lean{U3}, \lean{hasDerivAt_U}, \lean{hasDerivAt_U1}, \lean{hasDerivAt_U2}, \lean{generator_U}, \lean{U_pos}, \lean{U_le}}
+\begin{proof}
+$U'=-(2x^{-3}+\mu x^{-2})e^{-\mu x}$ and $U''=(6x^{-4}+4\mu x^{-3}+\mu^2x^{-2})e^{-\mu x}$.
+\end{proof}
+
+For $\mu=0$ this is the harmonicity of $\abs v^{-2}$ in $\R^4\setminus\{0\}$. The inequality with $\mu^2U$ on the right is the point of the proof: along a solution, $e^{-\mu^2t}U(x_t)$ is a local submartingale, although $U(x)\le x^{-2}$ for all $\mu$. If $\sup_{t\le T}x_t^{-2}$ were integrable, one would obtain $e^{\mu^2T}U(x_0)\le\E U(x_T)\le\E x_T^{-2}$ for all $\mu$, which is absurd for $\mu\to\infty$. Note that the term $-x$ in the drift may be omitted, because $U$ is decreasing.
+
+The derivatives of $U$ have alternating signs. This yields a lower bound by Taylor's formula which holds for all positive arguments, however close to $0$.
+
+\begin{lemma}\label{lem:step}
+Let $\mu\ge0$ and $r>0$. There is $C\ge0$ such that for all $x\ge r$, $y>0$, $\delta\ge0$, $w\in\R$, $e\ge0$ with $y\le x+\frac{3\delta}x+\sqrt2\,w+e$
+\begin{multline*}
+U(y)\ge(1+\mu^2\delta)U(x)+\sqrt2\,U'(x)w+U''(x)(w^2-\delta)\\
+-C\bigl(e+\abs w\delta+\abs we+e^2+\abs w^3+\delta^3\bigr).
+\end{multline*}
+\end{lemma}
+\leannote{\lean{one_step}, \lean{taylor_left}, \lean{taylor_right}, \lean{taylor_convex}, \lean{taylor_split}}
+\begin{proof}
+Since $U$ is decreasing we may assume $y=x+g+e$ with $g=\frac{3\delta}x+\sqrt2\,w$. We claim that
+\begin{equation}\label{eq:split}
+U(y)\ge U(x)+U'(x)(g+e)+\tfrac12U''(x)(g+e)^2-C_0(\abs g^3+e^2),
+\end{equation}
+where $C_0=2(U''(r)-U'''(r))$. If $y\le x$, this holds without the error, because $U'''\le0$. Let $y\ge x$. As $U'''\ge U'''(r)$ on $[r,\infty)$, it holds with the error $\frac16\abs{U'''(r)}(g+e)^3$, and by convexity with the error $\frac12U''(x)(g+e)^2\le\frac12U''(r)(g+e)^2$. If $e\le\abs g$ we use the first and $g+e\le2\abs g$, otherwise the second and $g+e\le2e$.
+
+Now insert $g$ in \eqref{eq:split}. The terms $U'(x)\frac{3\delta}x+U''(x)\delta$ are at least $\mu^2\delta U(x)$ by Lemma~\ref{lem:generator}. Of the square, the part $U''(x)w^2$ is kept, nonnegative terms are dropped, and the products $\delta w$ and $we$ go into the error; the coefficients are bounded in terms of $\abs{U'(r)}$, $U''(r)$ and $\frac1r$.
+\end{proof}
+
+\subsection*{The discrete estimate}
+Let $\delta>0$, $n\in\mathbb N$ and let $\mathcal G_k$, $k\ge0$, be sub-$\sigma$-fields. Suppose that $X_k>0$ is $\mathcal G_j$-measurable for $k\le j$, that $w_k$ is independent of $\mathcal G_k$ and normal with mean $0$ and variance $\delta$, that $X_0=a$, and that
+\begin{equation}\label{eq:grid}
+X_{k+1}\le X_k+\frac{3\delta}{X_k}+\sqrt2\,w_k+e_k,\qquad 0\le e_k\le3\delta\sqrt z,\qquad X_k^{-2}\le z
+\end{equation}
+almost surely, for $k<n$ in the first two conditions and $k\le n$ in the third, where $z$ is an integrable random variable. Let $m_3$ be the third absolute moment of the standard normal law.
+
+\begin{proposition}\label{prop:grid}
+Let $\delta\le1$, $\mu\ge0$, $0<r<a$, and let $C$ be the constant of Lemma~\ref{lem:step}. Then
+\[
+U(a)\le\frac{\E z}{(1+\mu^2\delta)^n}+\E\bigl[z\1_{\{z\ge r^{-2}\}}\bigr]+C\Bigl(\E\sum_{k<n}e_k+n\delta^{3/2}(3+m_3+14\,\E z)\Bigr).
+\]
+\end{proposition}
+\leannote{\lean{GridData}, \lean{GridData.grid_bound}, \lean{thirdMoment}, \lean{follow}, \lean{GridData.follow_step}, \lean{GridData.stepError_bound}}
+\begin{proof}
+Let $A_m=\{X_j>r\text{ for all }j\le m\}\in\mathcal G_m$ and
+\[
+\Phi_m=\1_{A_m}(1+\mu^2\delta)^{-m}U(X_m)+\1_{A_m^c}\1_{\{z\ge r^{-2}\}}z .
+\]
+Then $0\le\Phi_m\le z$ and $\Phi_0=U(a)$. On $A_m\setminus A_{m+1}$ we have $X_{m+1}\le r$, thus $U(X_{m+1})\le X_{m+1}^{-2}\le z$ and $z\ge r^{-2}$, so that $\Phi_{m+1}=z\ge(1+\mu^2\delta)^{-m-1}U(X_{m+1})$. Together with Lemma~\ref{lem:step} on $A_m$ this gives
+\[
+\Phi_{m+1}\ge\Phi_m+\1_{A_m}(1+\mu^2\delta)^{-m-1}\bigl(\sqrt2\,U'(X_m)w_m+U''(X_m)(w_m^2-\delta)\bigr)-CR_m ,
+\]
+where $R_m$ is the error term. The factors in front of $w_m$ and $w_m^2-\delta$ are bounded and $\mathcal G_m$-measurable, so these terms have mean zero. Furthermore
+\[
+\E R_m\le\E e_m+(3+m_3+14\,\E z)\,\delta^{3/2},
+\]
+by $\E\abs{w_m}^3=m_3\delta^{3/2}$, $e_m^2\le9\delta^2z$, $2\abs{w_m}\delta\le\delta^{3/2}+\delta^{1/2}w_m^2$ and $2\abs{w_m}e_m\le\delta^{1/2}w_m^2+\delta^{-1/2}e_m^2$. Summation gives $U(a)\le\E\Phi_n+C\sum_{m<n}\E R_m$, and $\Phi_n\le(1+\mu^2\delta)^{-n}z+\1_{\{z\ge r^{-2}\}}z$.
+\end{proof}
+
+There is no overshoot to be controlled in this argument: if the sequence jumps below $r$, however far, the value is dominated by $z$.
+
+\section{Proof of Theorem~\ref{thm:x}}\label{sec:proof}
+
+\begin{proof}
+Suppose that $\E\sup_{t\le T}x_t^{-2}<\infty$. Let $z$ be the supremum over a countable dense subset of $[0,T]$; it is measurable, integrable, and by continuity $x_t^{-2}\le z$ for all $t\le T$ almost surely.
+
+Fix $\mu\ge0$ and $0<r<a$, and let $\delta=T/n$, $t_k=k\delta$, $X_k=x_{t_k}$, $\mathcal G_k=\cF_{t_k}$, $w_k=-(W_{t_{k+1}}-W_{t_k})$ and
+\[
+e_k=\Bigl(X_{k+1}-X_k-\frac{3\delta}{X_k}-\sqrt2\,w_k\Bigr)^+ .
+\]
+The equation gives, after omission of $-x$,
+\begin{equation}\label{eq:excess}
+e_k\le\Bigl(\int_{t_k}^{t_{k+1}}\Bigl(\frac3{x_u}-\frac3{x_{t_k}}\Bigr)\dd u\Bigr)^+ .
+\end{equation}
+Hence $e_k\le3\delta\sqrt z$ and \eqref{eq:grid} is satisfied. Moreover $\sum_{k<n}e_k\to0$ almost surely as $n\to\infty$, because $u\mapsto3/x_u$ is uniformly continuous on $[0,T]$, and $\sum_{k<n}e_k\le3T\sqrt z\le3T(1+z)$; by dominated convergence $\E\sum_{k<n}e_k\to0$. Since also $n\delta^{3/2}\to0$, Proposition~\ref{prop:grid} yields
+\[
+U(a)\le e^{-\mu^2T}\,\E z+\E\bigl[z\1_{\{z\ge r^{-2}\}}\bigr].
+\]
+The last term tends to $0$ for $r\to0$. We conclude that $a^{-2}e^{-\mu a}\le e^{-\mu^2T}\E z$ for all $\mu\ge0$, which is false for large $\mu$.
+\end{proof}
+\leannote{\lean{IsPositiveSolution.initial}, \lean{increment_le}, \lean{gridPt}, \lean{gridNoise}, \lean{gridExcess}, \lean{gridExcess_le}, \lean{gridData}, \lean{tendsto_sum_gridExcess}, \lean{limit_bound}}
+
+\begin{remark}
+The proof uses only that $x$ is continuous, positive and adapted, and that $x_t-x_s\le\int_s^t\frac3{x_u}\dd u-\sqrt2(W_t-W_s)$ for $s\le t$.
+\end{remark}
+
+\begin{remark}\label{rem:measurable}
+The formal statement concerns the integral of the function $\omega\mapsto\sup_{t\le T}x_t(\omega)^{-2}$ with values in $[0,\infty]$. By continuity of the paths it coincides almost surely with a measurable function. For functions which are not measurable the integral in Mathlib is a lower integral, so the statement does not become weaker if the supremum fails to be measurable.
+\end{remark}
+
+\section{Brownian motion in dimension four}\label{sec:four}
+
+In this section we consider the process in law. Let $b\in\R^4\setminus\{0\}$ and let $\beta$ be a process with values in $\R^4$, adapted to a filtration $(\cF_t)$, with $\beta_0=0$ and such that $\beta_t-\beta_s$ is independent of $\cF_s$ and centred normal with covariance $(t-s)I$ for $s\le t$. Continuity of the paths is not needed.
+\leannote{\lean{IsBrownian4}, \lean{normSq4}, \lean{gauss4}}
+
+\begin{lemma}[{\cite[Lemma~2.2]{Shm26}}]\label{lem:gauss}
+Let $S>0$ and let $N$ be centred normal in $\R^4$ with covariance $S I$. Then
+\[
+\E\abs{b+N}^{-2}=\frac1{\abs b^2}\Bigl(1-e^{-\abs b^2/(2S)}\Bigr).
+\]
+\end{lemma}
+\leannote{\lean{gauss4_inv_normSq}, \lean{lintegral_exp_neg_sq_gaussian}, \lean{lintegral_exp_neg_normSq4}, \lean{inv_eq_lintegral_exp}, \lean{lintegral_laplace}, \lean{IsBrownian4.lintegral_inv}}
+\begin{proof}
+By $q^{-1}=\int_0^\infty e^{-\alpha q}\dd\alpha$, Tonelli's theorem and the one-dimensional Gaussian integral, the left-hand side is
+\[
+\int_0^\infty\frac1{(1+2\alpha S)^2}\exp\Bigl(-\frac{\alpha\abs b^2}{1+2\alpha S}\Bigr)\dd\alpha ,
+\]
+and the integrand is the derivative of $-\abs b^{-2}\exp(-\alpha\abs b^2/(1+2\alpha S))$.
+\end{proof}
+
+\begin{proposition}\label{prop:four}
+$\E\sup_{s\le S}\abs{b+\beta_s}^{-2}=\infty$ for every $S>0$.
+\end{proposition}
+\leannote{\lean{IsBrownian4.lintegral_iSup_inv}, \lean{IsBrownian4.past_step}, \lean{IsBrownian4.normSq4_pos}}
+\begin{proof}
+Suppose that the supremum $Z$ over the countable set of all $kS/n$, $k\le n$, is integrable. Fix $n$ and $0<\rho<\abs b^2$, let $\delta=S/n$ and let $A_k$ be the event that $\abs{b+\beta_{j\delta}}^2>\rho$ for all $j\le k$. By Lemma~\ref{lem:gauss} and independence,
+\begin{align*}
+\E\bigl[\1_{A_k}\abs{b+\beta_{(k+1)\delta}}^{-2}\bigr]&=\E\Bigl[\1_{A_k}\abs{b+\beta_{k\delta}}^{-2}\bigl(1-e^{-\abs{b+\beta_{k\delta}}^2/(2\delta)}\bigr)\Bigr]\\
+&\ge\E\bigl[\1_{A_k}\abs{b+\beta_{k\delta}}^{-2}\bigr]-\frac1\rho e^{-\rho/(2\delta)} .
+\end{align*}
+On $A_k\setminus A_{k+1}$ we have $\rho^{-1}\le\abs{b+\beta_{(k+1)\delta}}^{-2}\le Z$. By induction,
+\[
+\frac1{\abs b^2}\le\E\abs{b+\beta_S}^{-2}+\E\bigl[Z\1_{\{Z\ge1/\rho\}}\bigr]+\frac n\rho e^{-\rho n/(2S)} .
+\]
+Let first $n\to\infty$ and then $\rho\to0$. The result is $\abs b^{-2}\le\E\abs{b+\beta_S}^{-2}$, which contradicts Lemma~\ref{lem:gauss}.
+\end{proof}
+
+Without continuity of the paths the supremum over all $s\le S$ need not be measurable. In that case the expectation in Proposition~\ref{prop:four}, and also in Corollary~\ref{cor:radial}, is a lower integral, as in Remark~\ref{rem:measurable}. The proof gives more: the supremum $Z$ over the countable set $\{kS/n:n\ge1,\ 0\le k\le n\}$ is measurable, and already $\E Z=\infty$.
+
+\begin{corollary}\label{cor:radial}
+Let $\eta_t=e^t/\abs{b+\beta_{e^{2t}-1}}$. For $t>0$ and $T>0$
+\[
+\E\eta_t^2=\frac{e^{2t}}{\abs b^2}\Bigl(1-\exp\Bigl(-\frac{\abs b^2}{2(e^{2t}-1)}\Bigr)\Bigr),\qquad \E\sup_{t\le T}\eta_t^2=\infty .
+\]
+\end{corollary}
+\leannote{\lean{reciprocalRadial}, \lean{reciprocalRadial_second_moment}, \lean{reciprocalRadial_iSup}}
+\begin{proof}
+The first formula is Lemma~\ref{lem:gauss} with $S=e^{2t}-1$ (compare \cite[(8)]{Shm26}). The second follows from Proposition~\ref{prop:four}, since $e^{2t}\ge1$ and $t\mapsto e^{2t}-1$ maps $[0,T]$ onto $[0,e^{2T}-1]$.
+\end{proof}
+
+\begin{remark}\label{rem:law}
+As in \cite[Section~3]{Shm26}, if $\beta$ is a Brownian motion with continuous paths, then $\eta$ has the law of the solution $y$ of \eqref{eq:y} with $c=1/\abs b$. Indeed, $\xi=1/\eta$ is $e^{-t}R_{e^{2t}-1}$ with the Bessel process $R=\abs{b+\beta}$, which satisfies $\dd R=\frac3{2R}\dd s+\dd\hat\beta$; the change of time $s=e^{2t}-1$ gives $\dd\xi=(\frac3\xi-\xi)\dd t+\sqrt2\dd\hat W$ with a Brownian motion $\hat W$, and solutions of this equation are pathwise unique, because the drift is decreasing. This fact is not formalised. It shows that $\E\norm{u(t)}^2_{L^2}$ is finite and explicit in the situation of Theorem~\ref{thm:main}, in accordance with the estimate for $\sup_t\E\norm{u(t)}_H^2$ in \cite{AV25}, and that the relative defect $\exp(-1/(2c^2(e^{2t}-1)))$ of the martingale property of $e^{-2t}y_t^2$ is positive for every $t>0$.
+\end{remark}
+
+\begin{remark}\label{rem:tail}
+For continuous paths there is also a lower bound for the tail (\cite[Theorem~1.1 and Proposition~2.3]{Shm26}; for the tail asymptotics of reciprocal Bessel processes see \cite[Theorem~1]{ELY97}). Let $S=e^{2T}-1$, $M_s=\abs{b+\beta_s}^{-2}$ and $\lambda>\abs b^{-2}$, and let $\tau$ be the first time with $M_\tau=\lambda$. Then $M_{s\wedge\tau}$ is a bounded martingale and $\abs b^{-2}=\lambda\P(\tau\le S)+\E[M_S\1_{\{\tau>S\}}]\le\lambda\P(\tau\le S)+\E M_S$. Since $\eta_t^2\ge M_{e^{2t}-1}$, it follows that
+\[
+\P\Bigl(\sup_{t\le T}\eta_t^2\ge\lambda\Bigr)\ge\frac1{\lambda\abs b^2}\exp\Bigl(-\frac{\abs b^2}{2(e^{2T}-1)}\Bigr),
+\]
+which again implies that the second moment is infinite. For $p<2$ the $p$-th moment of the supremum is finite by \cite{AV25}.
+\end{remark}
+
+\section{Three cones}\label{sec:cones}
+
+\subsection*{Sperner's lemma and the theorem of Knaster, Kuratowski and Mazurkiewicz}
+\begin{lemma}\label{lem:sperner}
+Let $K\ge1$ and let the points $(i,j)\in\mathbb N^2$ with $i+j\le K$ be coloured with $0,1,2$ such that $(K,0)$ has the colour $0$ and $(0,K)$ the colour $1$, no point with $j=0$ has the colour $1$, no point with $i=0$ has the colour $0$, and no point with $i+j=K$ has the colour $2$. Then all three colours occur at the vertices of some triangle $\{(i,j),(i+1,j),(i,j+1)\}$ or $\{(i+1,j+1),(i+1,j),(i,j+1)\}$ of the grid.
+\end{lemma}
+\leannote{\lean{sperner_triangle}, \lean{edge}, \lean{edge_triangle}, \lean{sum_edge_path}}
+\begin{proof}
+This is the lemma of Sperner~\cite{Spe28}. Count modulo $2$ the edges with the colours $0,1$. In a triangle which does not carry all colours their number is even. If there is no other triangle, summation over a horizontal strip shows that the numbers of such edges on the line $j$ and on the line $j+1$ differ by the number on the hypotenuse between these lines, the left side containing none. There are none on the line $j=0$ and none on the line $j=K$, so that their number on the hypotenuse is even. But a path from colour $0$ to colour $1$ which avoids $2$ has an odd number of them.
+\end{proof}
+
+\begin{theorem}[Knaster, Kuratowski, Mazurkiewicz~\cite{KKM29}, for a triangle]\label{thm:kkm}
+Let $V_0,V_1,V_2$ be points of a real normed space and $F_0,F_1,F_2$ closed sets with $\conv\{V_i:i\in I\}\subseteq\bigcup_{i\in I}F_i$ for all nonempty $I\subseteq\{0,1,2\}$. Then $F_0\cap F_1\cap F_2\cap\conv\{V_0,V_1,V_2\}\neq\emptyset$.
+\end{theorem}
+\leannote{\lean{kkm_triangle}}
+\begin{proof}
+Colour the point $p=\frac1K(iV_0+jV_1+(K-i-j)V_2)$ with an index $k$ such that $p\in F_k$ and the coefficient of $V_k$ is not zero. Lemma~\ref{lem:sperner} gives points of $F_0$, $F_1$, $F_2$ with mutual distances of order $\frac1K$. Let $K\to\infty$ and use compactness.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:cones}}
+Put $\Gamma_j=\Gamma(u_j,\frac{2\pi}3)=\{z:\re(\bar u_jz)\ge\frac12\abs z\}$ and $a_j(z)=\re(\bar u_jz)$. Then
+\begin{equation}\label{eq:coords}
+\sum_ja_j(z)=0,\qquad\sum_ja_j(z)^2=\tfrac32\abs z^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:cones}
+\begin{enumerate}[label=(\roman*)]
+\item The cones $\Gamma_0,\Gamma_1,\Gamma_2$ cover $\C$, and the intersection of two of them is a null set.
+\item For $c\ge0$, a closed set $\Gamma$ and a finite Borel measure $\nu$ the set $\{m:\nu(m+\Gamma)\ge c\}$ is closed.
+\end{enumerate}
+\end{lemma}
+\leannote{\lean{cone}, \lean{dir}, \lean{cone3}, \lean{sum_coords}, \lean{sum_sq_coords}, \lean{iUnion_cone3}, \lean{volume_inter_cone3}, \lean{isClosed_superlevel}}
+\begin{proof}
+(i) If $a_j(z)<\frac12\abs z$ for all $j$, then $a_j(z)>-\abs z$ by the first identity in \eqref{eq:coords}, and
+\[
+0<\sum_j(\tfrac12\abs z-a_j)(\abs z+a_j)=\tfrac32\abs z^2-\tfrac12\abs z\sum_ja_j-\sum_ja_j^2=0,
+\]
+a contradiction. If $z\in\Gamma_i\cap\Gamma_j$ and $k$ is the third index, then $a_k(z)=-a_i(z)-a_j(z)\le-\abs z$, hence $a_i(z)=a_j(z)=\frac12\abs z$, so that $z$ lies on the line $\{a_i=a_j\}$.
+
+(ii) If $\nu(m+\Gamma)<c$, then the closed $\eps$-neighbourhood of $m+\Gamma$ has measure less than $c$ for some $\eps>0$, and it contains $m'+\Gamma$ if $\abs{m-m'}\le\eps$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cones}]
+Let $F_j=\{m:\nu(m+\Gamma_j)\ge c_j\}$. These sets are closed. They cover $\C$, since $\sum_j\nu(m+\Gamma_j)\ge1=\sum_jc_j$. Choose $R>0$ with $\nu\{\abs z\ge R\}<\min_jc_j$ and let $V_j=-2Ru_j$. Suppose that $m\in\conv\{V_i:i\in I\}$ and $j\notin I$. As $\re(\bar u_ju_i)=-\frac12$ for $i\neq j$, we have $\re(\bar u_jm)=R$. For $z\in\Gamma_j$ it follows that $\abs{m+z}\ge\re(\bar u_j(m+z))\ge R$, thus $\nu(m+\Gamma_j)<c_j$ and $m\notin F_j$. Consequently $m\in\bigcup_{i\in I}F_i$, and Theorem~\ref{thm:kkm} gives a point in $F_0\cap F_1\cap F_2$.
+
+If $\nu$ is absolutely continuous, then $\sum_j\nu(m+\Gamma_j)=1$ for all $m$ by Lemma~\ref{lem:cones}(i). This implies both remaining assertions.
+\end{proof}
+\leannote{\lean{re_conj_dir_dir}, \lean{sum_cone3_of_absolutelyContinuous}}
+
+\section*{Further declarations of the formalisation}
+The formal development contains in addition the following auxiliary statements, listed for completeness.
+{\footnotesize\raggedright
+\begin{itemize}
+\item Module \texttt{ConicalQuasiMedian}: \lean{mem_cone3}, \lean{isClosed_cone}, \lean{norm_dir}, \lean{re_conj_dir_mul}, \lean{cos_sin_third}, \lean{coords}.
+\item Module \texttt{TestFunction}: \lean{hasDerivAt_expNeg}, \lean{hasDerivAt_inv_pow}, \lean{U1_nonpos}, \lean{U2_nonneg}, \lean{U3_nonpos}, \lean{le_of_deriv_nonneg}, \lean{U_anti}, \lean{U1_mono}, \lean{U2_anti}, \lean{U3_mono}.
+\item Module \texttt{DiscreteEstimate}: \lean{thirdMoment_nonneg}, \lean{integrable_abs_pow_gaussian}, \lean{integrable_abs_pow}, \lean{integral_eq_zero'}, \lean{integral_sq}, \lean{integral_abs_cube}, \lean{stepError}, \lean{GridData.z_nonneg}, \lean{GridData.e_sq_le}, \lean{GridData.integrable_e_sq}, \lean{GridData.integrable_e}, \lean{measurable_U}, \lean{measurable_U1}, \lean{measurable_U2}, \lean{GridData.measurableSet_alive}, \lean{GridData.measurable_follow}, \lean{GridData.follow_bound}, \lean{GridData.integrable_follow}, \lean{GridData.integral_past_mul}.
+\item Module \texttt{CriticalEquation}: \lean{gridPt_mono}, \lean{gridPt_le}, \lean{gridPt_succ}, \lean{gridPt_sub}.
+\item Module \texttt{FourDimensional}: \lean{isProbabilityMeasure_gauss4}, \lean{normSq4_nonneg}, \lean{measurable_normSq4}, \lean{IsBrownian4.measurable}, \lean{reciprocalRadial_sq}.
+\end{itemize}
+\par}
+
+\begin{thebibliography}{99}
+\bibitem{AV24} A.~Agresti and M.~Veraar, \emph{The critical variational setting for stochastic evolution equations}, Probab. Theory Related Fields \textbf{188} (2024), 957--1015.
+\bibitem{AV25} A.~Agresti and M.~Veraar, \emph{Nonlinear SPDEs and maximal regularity: an extended survey}, NoDEA Nonlinear Differential Equations Appl. \textbf{32} (2025), no.~6, Paper No.~123, doi:10.1007/s00030-025-01090-2; arXiv:2501.18561v5. We follow the arXiv version.
+\bibitem{ELY97} K.~D.~Elworthy, X.-M.~Li and M.~Yor, \emph{On the tails of the supremum and the quadratic variation of strictly local martingales}, in: S\'eminaire de Probabilit\'es XXXI, Lecture Notes in Math., vol.~1655, Springer, 1997, pp.~113--125, doi:10.1007/BFb0119298.
+\bibitem{ELY99} K.~D.~Elworthy, X.-M.~Li and M.~Yor, \emph{The importance of strictly local martingales; applications to radial Ornstein--Uhlenbeck processes}, Probab. Theory Related Fields \textbf{115} (1999), 325--355.
+\bibitem{HW25} T.~Hyt\"onen and L.~Wu, \emph{Schatten properties of commutators of fractional integrals on spaces of homogeneous type}, arXiv:2511.02686v2 (2025).
+\bibitem{JH63} G.~Johnson and L.~L.~Helms, \emph{Class $D$ supermartingales}, Bull. Amer. Math. Soc. \textbf{69} (1963), 59--62.
+\bibitem{KKM29} B.~Knaster, K.~Kuratowski and S.~Mazurkiewicz, \emph{Ein Beweis des Fixpunktsatzes f\"ur $n$-dimensionale Simplexe}, Fund. Math. \textbf{14} (1929), 132--137.
+\bibitem{KS53} K.~Kuratowski and H.~Steinhaus, \emph{Une application g\'eom\'etrique du th\'eor\`eme de Brouwer sur les points invariants}, Bull. Acad. Polon. Sci. \textbf{1} (1953), 83--86.
+\bibitem{Lev30} F.~Levi, \emph{Die Drittelungskurve}, Math. Z. \textbf{31} (1930), 339--345.
+\bibitem{RS22} E.~Rold\'an-Pensado and P.~Sober\'on, \emph{A survey of mass partitions}, Bull. Amer. Math. Soc. (N.S.) \textbf{59} (2022), 227--267; arXiv:2010.00478.
+\bibitem{Shm26} Y.~Shmalo, \emph{Maximal energy bounds fail for the stochastic Allen--Cahn equation with critical quadratic noise}, preprint, 11~October 2026, \url{https://doi.org/10.13140/RG.2.2.30423.43683}, also \url{https://zenodo.org/records/23329493}.
+\bibitem{Spe28} E.~Sperner, \emph{Neuer Beweis f\"ur die Invarianz der Dimensionszahl und des Gebietes}, Abh. Math. Sem. Univ. Hamburg \textbf{6} (1928), 265--272.
+\bibitem{VZ01} S.~T.~Vre\'cica and R.~T.~\v Zivaljevi\'c, \emph{Conical equipartitions of mass distributions}, Discrete Comput. Geom. \textbf{25} (2001), 335--350.
+\end{thebibliography}
+\end{document}

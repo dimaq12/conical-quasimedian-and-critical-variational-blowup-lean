@@ -1,0 +1,126 @@
+import ConicalMedianAndCriticalBlowup
+
+-- Sperner (5 declarations)
+#print axioms ConicalMedianAndCriticalBlowup.edge
+#print axioms ConicalMedianAndCriticalBlowup.edge_triangle
+#print axioms ConicalMedianAndCriticalBlowup.sum_edge_path
+#print axioms ConicalMedianAndCriticalBlowup.sperner_triangle
+#print axioms ConicalMedianAndCriticalBlowup.kkm_triangle
+
+-- ConicalQuasiMedian (20 declarations)
+#print axioms ConicalMedianAndCriticalBlowup.cone
+#print axioms ConicalMedianAndCriticalBlowup.dir
+#print axioms ConicalMedianAndCriticalBlowup.cone3
+#print axioms ConicalMedianAndCriticalBlowup.mem_cone3
+#print axioms ConicalMedianAndCriticalBlowup.isClosed_cone
+#print axioms ConicalMedianAndCriticalBlowup.norm_dir
+#print axioms ConicalMedianAndCriticalBlowup.re_conj_dir_mul
+#print axioms ConicalMedianAndCriticalBlowup.cos_sin_third
+#print axioms ConicalMedianAndCriticalBlowup.coords
+#print axioms ConicalMedianAndCriticalBlowup.sum_coords
+#print axioms ConicalMedianAndCriticalBlowup.sum_sq_coords
+#print axioms ConicalMedianAndCriticalBlowup.iUnion_cone3
+#print axioms ConicalMedianAndCriticalBlowup.re_conj_dir_dir
+#print axioms ConicalMedianAndCriticalBlowup.isClosed_superlevel
+#print axioms ConicalMedianAndCriticalBlowup.conical_proportions
+#print axioms ConicalMedianAndCriticalBlowup.conical_quasimedian_one_third
+#print axioms ConicalMedianAndCriticalBlowup.volume_inter_cone3
+#print axioms ConicalMedianAndCriticalBlowup.sum_cone3_of_absolutelyContinuous
+#print axioms ConicalMedianAndCriticalBlowup.conical_proportions_eq
+#print axioms ConicalMedianAndCriticalBlowup.one_third_optimal
+
+-- TestFunction (25 declarations)
+#print axioms ConicalMedianAndCriticalBlowup.U
+#print axioms ConicalMedianAndCriticalBlowup.U1
+#print axioms ConicalMedianAndCriticalBlowup.U2
+#print axioms ConicalMedianAndCriticalBlowup.U3
+#print axioms ConicalMedianAndCriticalBlowup.hasDerivAt_expNeg
+#print axioms ConicalMedianAndCriticalBlowup.hasDerivAt_inv_pow
+#print axioms ConicalMedianAndCriticalBlowup.hasDerivAt_U
+#print axioms ConicalMedianAndCriticalBlowup.hasDerivAt_U1
+#print axioms ConicalMedianAndCriticalBlowup.hasDerivAt_U2
+#print axioms ConicalMedianAndCriticalBlowup.generator_U
+#print axioms ConicalMedianAndCriticalBlowup.U_pos
+#print axioms ConicalMedianAndCriticalBlowup.U_le
+#print axioms ConicalMedianAndCriticalBlowup.U1_nonpos
+#print axioms ConicalMedianAndCriticalBlowup.U2_nonneg
+#print axioms ConicalMedianAndCriticalBlowup.U3_nonpos
+#print axioms ConicalMedianAndCriticalBlowup.le_of_deriv_nonneg
+#print axioms ConicalMedianAndCriticalBlowup.U_anti
+#print axioms ConicalMedianAndCriticalBlowup.U1_mono
+#print axioms ConicalMedianAndCriticalBlowup.U2_anti
+#print axioms ConicalMedianAndCriticalBlowup.U3_mono
+#print axioms ConicalMedianAndCriticalBlowup.taylor_left
+#print axioms ConicalMedianAndCriticalBlowup.taylor_right
+#print axioms ConicalMedianAndCriticalBlowup.taylor_convex
+#print axioms ConicalMedianAndCriticalBlowup.taylor_split
+#print axioms ConicalMedianAndCriticalBlowup.one_step
+
+-- DiscreteEstimate (25 declarations)
+#print axioms ConicalMedianAndCriticalBlowup.thirdMoment
+#print axioms ConicalMedianAndCriticalBlowup.thirdMoment_nonneg
+#print axioms ConicalMedianAndCriticalBlowup.integrable_abs_pow_gaussian
+#print axioms ConicalMedianAndCriticalBlowup.integrable_abs_pow
+#print axioms ConicalMedianAndCriticalBlowup.integral_eq_zero'
+#print axioms ConicalMedianAndCriticalBlowup.integral_sq
+#print axioms ConicalMedianAndCriticalBlowup.integral_abs_cube
+#print axioms ConicalMedianAndCriticalBlowup.GridData
+#print axioms ConicalMedianAndCriticalBlowup.stepError
+#print axioms ConicalMedianAndCriticalBlowup.GridData.z_nonneg
+#print axioms ConicalMedianAndCriticalBlowup.GridData.e_sq_le
+#print axioms ConicalMedianAndCriticalBlowup.GridData.integrable_e_sq
+#print axioms ConicalMedianAndCriticalBlowup.GridData.integrable_e
+#print axioms ConicalMedianAndCriticalBlowup.GridData.stepError_bound
+#print axioms ConicalMedianAndCriticalBlowup.follow
+#print axioms ConicalMedianAndCriticalBlowup.measurable_U
+#print axioms ConicalMedianAndCriticalBlowup.measurable_U1
+#print axioms ConicalMedianAndCriticalBlowup.measurable_U2
+#print axioms ConicalMedianAndCriticalBlowup.GridData.measurableSet_alive
+#print axioms ConicalMedianAndCriticalBlowup.GridData.measurable_follow
+#print axioms ConicalMedianAndCriticalBlowup.GridData.follow_bound
+#print axioms ConicalMedianAndCriticalBlowup.GridData.integrable_follow
+#print axioms ConicalMedianAndCriticalBlowup.GridData.integral_past_mul
+#print axioms ConicalMedianAndCriticalBlowup.GridData.follow_step
+#print axioms ConicalMedianAndCriticalBlowup.GridData.grid_bound
+
+-- CriticalEquation (18 declarations)
+#print axioms ConicalMedianAndCriticalBlowup.IsFilteredBrownian
+#print axioms ConicalMedianAndCriticalBlowup.IsPositiveSolution
+#print axioms ConicalMedianAndCriticalBlowup.IsPositiveSolution.initial
+#print axioms ConicalMedianAndCriticalBlowup.increment_le
+#print axioms ConicalMedianAndCriticalBlowup.gridPt
+#print axioms ConicalMedianAndCriticalBlowup.gridNoise
+#print axioms ConicalMedianAndCriticalBlowup.gridExcess
+#print axioms ConicalMedianAndCriticalBlowup.gridPt_mono
+#print axioms ConicalMedianAndCriticalBlowup.gridPt_le
+#print axioms ConicalMedianAndCriticalBlowup.gridPt_succ
+#print axioms ConicalMedianAndCriticalBlowup.gridPt_sub
+#print axioms ConicalMedianAndCriticalBlowup.gridExcess_le
+#print axioms ConicalMedianAndCriticalBlowup.gridData
+#print axioms ConicalMedianAndCriticalBlowup.tendsto_sum_gridExcess
+#print axioms ConicalMedianAndCriticalBlowup.limit_bound
+#print axioms ConicalMedianAndCriticalBlowup.lintegral_iSup_inv_sq
+#print axioms ConicalMedianAndCriticalBlowup.lintegral_iSup_sq_reciprocal
+#print axioms ConicalMedianAndCriticalBlowup.no_continuity_at_zero
+
+-- FourDimensional (20 declarations)
+#print axioms ConicalMedianAndCriticalBlowup.normSq4
+#print axioms ConicalMedianAndCriticalBlowup.normSq4_nonneg
+#print axioms ConicalMedianAndCriticalBlowup.measurable_normSq4
+#print axioms ConicalMedianAndCriticalBlowup.lintegral_exp_neg_sq_gaussian
+#print axioms ConicalMedianAndCriticalBlowup.gauss4
+#print axioms ConicalMedianAndCriticalBlowup.isProbabilityMeasure_gauss4
+#print axioms ConicalMedianAndCriticalBlowup.lintegral_exp_neg_normSq4
+#print axioms ConicalMedianAndCriticalBlowup.inv_eq_lintegral_exp
+#print axioms ConicalMedianAndCriticalBlowup.lintegral_laplace
+#print axioms ConicalMedianAndCriticalBlowup.gauss4_inv_normSq
+#print axioms ConicalMedianAndCriticalBlowup.IsBrownian4
+#print axioms ConicalMedianAndCriticalBlowup.IsBrownian4.measurable
+#print axioms ConicalMedianAndCriticalBlowup.IsBrownian4.lintegral_inv
+#print axioms ConicalMedianAndCriticalBlowup.IsBrownian4.normSq4_pos
+#print axioms ConicalMedianAndCriticalBlowup.IsBrownian4.past_step
+#print axioms ConicalMedianAndCriticalBlowup.IsBrownian4.lintegral_iSup_inv
+#print axioms ConicalMedianAndCriticalBlowup.reciprocalRadial
+#print axioms ConicalMedianAndCriticalBlowup.reciprocalRadial_sq
+#print axioms ConicalMedianAndCriticalBlowup.reciprocalRadial_second_moment
+#print axioms ConicalMedianAndCriticalBlowup.reciprocalRadial_iSup

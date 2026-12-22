@@ -1,0 +1,45 @@
+{
+  "title": "The second moment of the supremum for a stochastic Allen-Cahn equation with critical quadratic noise, and quasi-medians with three cones",
+  "description": "<p>Paper and Lean 4 formalisation. For the equation du = (Delta u + u - u^3) dt + sqrt(2) u^2 dW on the one-dimensional torus with a positive constant initial value it is shown that the second moment of the supremum of the L^2 norm over [0,T] is infinite for every T > 0. This answers two questions of Agresti and Veraar (arXiv:2501.18561, Problems 4 and 5) in the negative. The theorem was first proved by Y. Shmalo (preprint, October 2026, doi:10.13140/RG.2.2.30423.43683); a different proof is given here. The reduction to the equation dx = (3/x - x) dt - sqrt(2) dW for x = 1/u is as in Shmalo's preprint and is recalled in the paper only; that the supremum of x^(-2) has infinite mean for every positive solution of this equation is verified in Lean 4 with Mathlib. The second part contains a proof and a formalisation of a result which follows from classical theorems of Levi and of Kuratowski and Steinhaus: three closed cones of angle 2 pi/3 with prescribed directions can be translated so that each of them carries at least one third of a given Borel probability measure on the plane (compare a remark of Hytonen and Wu, arXiv:2511.02686). Sperner's lemma and the Knaster-Kuratowski-Mazurkiewicz theorem for a triangle are included.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Serikov, Dmitry"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "stochastic evolution equations",
+    "Allen-Cahn equation",
+    "maximal estimates",
+    "strict local martingales",
+    "mass partitions",
+    "Knaster-Kuratowski-Mazurkiewicz theorem",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.13140/RG.2.2.30423.43683",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2501.18561",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2511.02686",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2010.00478",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "all_pass": true,
+  "checks": {
+    "cones_one_third": {
+      "pass": true,
+      "smallest": 0.352366895295537,
+      "measures": 40
+    },
+    "cones_not_more_than_about_one_third": {
+      "pass": true,
+      "value": 0.36,
+      "atoms": 25
+    },
+    "generator_identity": {
+      "pass": true,
+      "relative_error": 5.01075141845762e-16
+    },
+    "taylor_lower_bound": {
+      "pass": true,
+      "smallest_margin": 1.583253534300509e-14
+    },
+    "gaussian_reciprocal_square": {
+      "pass": true,
+      "relative_error": 0.0009598233023131545
+    },
+    "second_moment_at_time_T": {
+      "pass": true,
+      "scheme": 0.6860783579034659,
+      "formula": 0.6862998789414987
+    },
+    "tail_of_the_supremum": {
+      "pass": true,
+      "lambda_times_tail": {
+        "4": 1.14602,
+        "8": 1.12784,
+        "16": 1.08808,
+        "32": 1.02784
+      },
+      "lower_bound": 0.7475243840589729
+    }
+  }
+}
